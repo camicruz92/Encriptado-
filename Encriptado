@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensaje Encriptado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1b1026 0%, #090b10 70%);
+      color: #e6edf3;
+      font-family: "Courier New", Courier, monospace;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(15, 20, 30, 0.85);
+      border: 1px solid rgba(255, 77, 148, 0.35);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(255, 77, 148, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: #58a6ff;
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+      color: #ffffff;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding: 12px 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-si {
+      background: #ff4d94;
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 0 18px rgba(255, 77, 148, 0.45);
+    }
+
+    .btn-si:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 26px rgba(255, 77, 148, 0.75);
+    }
+
+    .btn-no {
+      background: transparent;
+      color: #9ba3b4;
+      border: 1px solid #3c4456;
+    }
+
+    .btn-no:hover {
+      border-color: #ff4d94;
+      color: #ffffff;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      min-height: 24px;
+      font-size: 0.92rem;
+      color: #ff85b3;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Pantalla del mensaje */
+    .status {
+      font-size: 0.85rem;
+      color: #7ee787;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+    }
+
+    .binary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .word-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 8px 8px 8px;
+    }
+
+    .char-box {
+      min-width: 78px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(126, 231, 135, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s ease;
+    }
+
+    .char-box .bin {
+      font-size: 0.72rem;
+      color: #7ee787;
+      opacity: 0.85;
+      transition: opacity 0.4s ease;
+    }
+
+    .char-box .letter {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ff4d94;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(6px);
+      transition: all 0.4s ease;
+    }
+
+    .char-box.active {
+      border-color: #ff4d94;
+      box-shadow: 0 0 18px rgba(255, 77, 148, 0.5);
+      transform: scale(1.06);
+    }
+
+    .char-box.decoded {
+      background: rgba(255, 77, 148, 0.12);
+      border-color: rgba(255, 77, 148, 0.6);
+    }
+
+    .char-box.decoded .bin {
+      opacity: 0.35;
+      font-size: 0.62rem;
+    }
+
+    .char-box.decoded .letter {
+      height: 30px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 4px;
+      text-shadow: 0 0 12px rgba(255, 77, 148, 0.8);
+    }
+
+    .final-message {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 3px;
+      min-height: 44px;
+      margin-top: 10px;
+      text-shadow: 0 0 18px rgba(255, 77, 148, 0.75);
+    }
+
+    .btn-replay {
+      margin-top: 24px;
+      background: transparent;
+      color: #58a6ff;
+      border: 1px solid rgba(88, 166, 255, 0.5);
+      font-size: 0.85rem;
+      padding: 10px 22px;
+    }
+
+    .btn-replay:hover {
+      background: rgba(88, 166, 255, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Pantalla inicial -->
+    <section id="prompt-screen">
+      <div class="tag">ARCHIVO CONFIDENCIAL</div>
+      <h1>¿DESEA ABRIR EL MENSAJE?</h1>
+      <div class="buttons">
+        <button class="btn-si" id="btn-si">SÍ</button>
+        <button class="btn-no" id="btn-no">NO</button>
+      </div>
+      <p class="feedback" id="feedback"></p>
+    </section>
+
+    <!-- Pantalla de decodificación -->
+    <section id="message-screen" class="hidden">
+      <div class="tag">SISTEMA DE DECODIFICACIÓN</div>
+      <p class="status" id="status">Cargando código binario...</p>
+
+      <div class="binary-grid" id="binary-grid"></div>
+
+      <div class="final-message" id="final-message"></div>
+
+      <button class="btn-replay hidden" id="btn-replay">REPETIR</button>
+    </section>
+  </main>
+
+  <script>
+    const MENSAJE = "Me gustas mucho";
+
+    const promptScreen = document.getElementById("prompt-screen");
+    const messageScreen = document.getElementById("message-screen");
+    const btnSi = document.getElementById("btn-si");
+    const btnNo = document.getElementById("btn-no");
+    const feedback = document.getElementById("feedback");
+    const statusText = document.getElementById("status");
+    const binaryGrid = document.getElementById("binary-grid");
+    const finalMessage = document.getElementById("final-message");
+    const btnReplay = document.getElementById("btn-replay");
+
+    const respuestasNo = [
+      "¿Segur@? Es un mensaje importante...",
+      "Acceso denegado a decir que no. Intenta con el otro botón.",
+      "El sistema insiste: presiona SÍ."
+    ];
+    let intentosNo = 0;
+
+    btnNo.addEventListener("click", () => {
+      feedback.textContent = respuestasNo[intentosNo % respuestasNo.length];
+      intentosNo++;
+    });
+
+    btnSi.addEventListener("click", () => {
+      promptScreen.classList.add("hidden");
+      messageScreen.classList.remove("hidden");
+      iniciarDecodificacion();
+    });
+
+    btnReplay.addEventListener("click", () => {
+      iniciarDecodificacion();
+    });
+
+    function aBinario(caracter) {
+      return caracter.charCodeAt(0).toString(2).padStart(8, "0");
+    }
+
+    function construirBloques() {
+      binaryGrid.innerHTML = "";
+      finalMessage.textContent = "";
+      btnReplay.classList.add("hidden");
+
+      const palabras = MENSAJE.split(" ");
+      const cajas = [];
+
+      palabras.forEach((palabra, idxPalabra) => {
+        const grupo = document.createElement("div");
+        grupo.className = "word-group";
+
+        for (const letra of palabra) {
+          const box = document.createElement("div");
+          box.className = "char-box";
+          box.innerHTML = `
+            <span class="bin">${aBinario(letra)}</span>
+            <span class="letter">${letra}</span>
+          `;
+          grupo.appendChild(box);
+          cajas.push({ box, char: letra });
+        }
+
+        binaryGrid.appendChild(grupo);
+
+        if (idxPalabra < palabras.length - 1) {
+          cajas.push({ box: null, char: " " });
+        }
+      });
+
+      return cajas;
+    }
+
+    function iniciarDecodificacion() {
+      const elementos = construirBloques();
+      statusText.textContent = "Mensaje en binario detectado. Decodificando...";
+
+      let indice = 0;
+
+      // Pausa inicial para que se vea todo en binario antes de empezar
+      setTimeout(() => {
+        const intervalo = setInterval(() => {
+          if (indice >= elementos.length) {
+            clearInterval(intervalo);
+            statusText.textContent = "Decodificación completada ♥";
+            btnReplay.classList.remove("hidden");
+            return;
+          }
+
+          const actual = elementos[indice];
+
+          if (actual.box) {
+            actual.box.classList.add("active");
+            setTimeout(() => {
+              actual.box.classList.remove("active");
+              actual.box.classList.add("decoded");
+            }, 180);
+          }
+
+          finalMessage.textContent += actual.char;
+          indice++;
+        }, 380);
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
