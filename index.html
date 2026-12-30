@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mensaje Encriptado</title>
+  <title>Mensaje Especial</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, #1b1026 0%, #090b10 70%);
+      background: radial-gradient(circle at top, #1b1026 0%, #090b10 75%);
       color: #e6edf3;
       font-family: "Courier New", Courier, monospace;
       padding: 20px;
@@ -25,13 +25,13 @@
 
     .card {
       width: 100%;
-      max-width: 720px;
-      background: rgba(15, 20, 30, 0.85);
-      border: 1px solid rgba(255, 77, 148, 0.35);
+      max-width: 760px;
+      background: rgba(15, 20, 30, 0.9);
+      border: 2px solid rgba(255, 77, 148, 0.45);
       border-radius: 16px;
-      padding: 36px 24px;
+      padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 0 35px rgba(255, 77, 148, 0.15);
+      box-shadow: 0 0 35px rgba(255, 77, 148, 0.18);
       backdrop-filter: blur(8px);
     }
 
@@ -39,11 +39,11 @@
       display: inline-block;
       font-size: 0.78rem;
       letter-spacing: 2px;
-      color: #58a6ff;
-      border: 1px solid rgba(88, 166, 255, 0.35);
+      color: #ffd166;
+      border: 1px solid rgba(255, 209, 102, 0.4);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     h1 {
@@ -105,106 +105,74 @@
       display: none;
     }
 
-    /* Pantalla del mensaje */
-    .status {
-      font-size: 0.85rem;
-      color: #7ee787;
-      letter-spacing: 1.5px;
-      margin-bottom: 22px;
-    }
-
-    .binary-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .word-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 0 8px 8px 8px;
-    }
-
-    .char-box {
-      min-width: 78px;
-      padding: 10px 8px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(126, 231, 135, 0.25);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.4s ease;
-    }
-
-    .char-box .bin {
-      font-size: 0.72rem;
-      color: #7ee787;
-      opacity: 0.85;
-      transition: opacity 0.4s ease;
-    }
-
-    .char-box .letter {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #ff4d94;
-      height: 0;
-      opacity: 0;
+    /* Escena 8 bits */
+    .stage-wrapper {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 22px auto;
+      border: 2px solid rgba(255, 209, 102, 0.4);
+      border-radius: 12px;
       overflow: hidden;
-      transform: translateY(6px);
-      transition: all 0.4s ease;
+      background: #0d1326;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
     }
 
-    .char-box.active {
-      border-color: #ff4d94;
-      box-shadow: 0 0 18px rgba(255, 77, 148, 0.5);
-      transform: scale(1.06);
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
-    .char-box.decoded {
-      background: rgba(255, 77, 148, 0.12);
-      border-color: rgba(255, 77, 148, 0.6);
+    /* Caja del mensaje */
+    .message-box {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 77, 148, 0.35);
+      border-radius: 12px;
+      padding: 22px 20px;
+      text-align: left;
+      line-height: 1.7;
+      font-size: clamp(0.92rem, 2.5vw, 1.04rem);
+      color: #f3f6fa;
+      white-space: pre-wrap;
     }
 
-    .char-box.decoded .bin {
-      opacity: 0.35;
-      font-size: 0.62rem;
-    }
-
-    .char-box.decoded .letter {
-      height: 30px;
+    .message-box.visible {
       opacity: 1;
       transform: translateY(0);
-      margin-top: 4px;
-      text-shadow: 0 0 12px rgba(255, 77, 148, 0.8);
     }
 
-    .final-message {
-      font-size: clamp(1.6rem, 5vw, 2.4rem);
+    .signature {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      font-size: 1.35rem;
       font-weight: bold;
-      color: #ffffff;
-      letter-spacing: 3px;
-      min-height: 44px;
-      margin-top: 10px;
-      text-shadow: 0 0 18px rgba(255, 77, 148, 0.75);
+      color: #ff6ba9;
+      text-shadow: 0 0 12px rgba(255, 77, 148, 0.7);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .signature.visible {
+      opacity: 1;
     }
 
     .btn-replay {
-      margin-top: 24px;
+      margin-top: 22px;
       background: transparent;
-      color: #58a6ff;
-      border: 1px solid rgba(88, 166, 255, 0.5);
+      color: #ffd166;
+      border: 1px solid rgba(255, 209, 102, 0.5);
       font-size: 0.85rem;
       padding: 10px 22px;
     }
 
     .btn-replay:hover {
-      background: rgba(88, 166, 255, 0.12);
+      background: rgba(255, 209, 102, 0.12);
     }
   </style>
 </head>
@@ -212,7 +180,7 @@
   <main class="card">
     <!-- Pantalla inicial -->
     <section id="prompt-screen">
-      <div class="tag">ARCHIVO CONFIDENCIAL</div>
+      <div class="tag">MENSAJE ESPECIAL</div>
       <h1>¿DESEA ABRIR EL MENSAJE?</h1>
       <div class="buttons">
         <button class="btn-si" id="btn-si">SÍ</button>
@@ -221,34 +189,42 @@
       <p class="feedback" id="feedback"></p>
     </section>
 
-    <!-- Pantalla de decodificación -->
-    <section id="message-screen" class="hidden">
-      <div class="tag">SISTEMA DE DECODIFICACIÓN</div>
-      <p class="status" id="status">Cargando código binario...</p>
+    <!-- Pantalla de escena 8 bits y mensaje -->
+    <section id="scene-screen" class="hidden">
+      <div class="tag">8-BIT STORY</div>
 
-      <div class="binary-grid" id="binary-grid"></div>
+      <div class="stage-wrapper">
+        <canvas id="pixelCanvas" width="320" height="160"></canvas>
+      </div>
 
-      <div class="final-message" id="final-message"></div>
+      <div class="message-box" id="message-box">
+        <span id="typed-text"></span>
+        <span class="signature" id="signature">Te adoro ♥</span>
+      </div>
 
       <button class="btn-replay hidden" id="btn-replay">REPETIR</button>
     </section>
   </main>
 
   <script>
-    const MENSAJE = "Me gustas mucho";
+    const TEXTO_PRINCIPAL =
+      "puede que todo sea curioso o incluso extraño para ambos, una experiencia nueva que la cual se vive día a día, pueden haber dudas de todo esto eso lo sé y entiendo creo que fuí alguien que llegó inesperadamente, de mi parte pienso que para mi fortuna conocí una chica que inspira tantas cosas, algunas mas locas que otras, algunos suspiros, algunas miradas o acciones inesperadas, en este día quiero decir que eres un alma realmente valiosa, que la vida cada día me muestra ese valor inimaginable, quizás algo que simplemente no se puede calcular, dicho esto, es una alegría poder verte día a día, habrán muchas cosas mas en mi pero me puedo reservar o liberaré a futuro, eres una gran persona... Persona a quien cuidaría cada día, que obviamente quiero, que me encanta y lo demás ya lo sabes";
 
     const promptScreen = document.getElementById("prompt-screen");
-    const messageScreen = document.getElementById("message-screen");
+    const sceneScreen = document.getElementById("scene-screen");
     const btnSi = document.getElementById("btn-si");
     const btnNo = document.getElementById("btn-no");
     const feedback = document.getElementById("feedback");
-    const statusText = document.getElementById("status");
-    const binaryGrid = document.getElementById("binary-grid");
-    const finalMessage = document.getElementById("final-message");
+    const messageBox = document.getElementById("message-box");
+    const typedText = document.getElementById("typed-text");
+    const signature = document.getElementById("signature");
     const btnReplay = document.getElementById("btn-replay");
 
+    const canvas = document.getElementById("pixelCanvas");
+    const ctx = canvas.getContext("2d");
+
     const respuestasNo = [
-      "¿Segur@? Es un mensaje importante...",
+      "¿Segura? Es un mensaje importante...",
       "Acceso denegado a decir que no. Intenta con el otro botón.",
       "El sistema insiste: presiona SÍ."
     ];
@@ -261,81 +237,295 @@
 
     btnSi.addEventListener("click", () => {
       promptScreen.classList.add("hidden");
-      messageScreen.classList.remove("hidden");
-      iniciarDecodificacion();
+      sceneScreen.classList.remove("hidden");
+      iniciarEscena();
     });
 
     btnReplay.addEventListener("click", () => {
-      iniciarDecodificacion();
+      iniciarEscena();
     });
 
-    function aBinario(caracter) {
-      return caracter.charCodeAt(0).toString(2).padStart(8, "0");
+    // --- UTILIDADES PIXEL ART ---
+    const P = 2; // Tamaño de cada "pixel" 8-bit
+
+    function drawSprite(grid, palette, offsetX, offsetY, scale = P) {
+      for (let y = 0; y < grid.length; y++) {
+        for (let x = 0; x < grid[y].length; x++) {
+          const code = grid[y][x];
+          if (code !== "." && palette[code]) {
+            ctx.fillStyle = palette[code];
+            ctx.fillRect(
+              Math.floor(offsetX + x * scale),
+              Math.floor(offsetY + y * scale),
+              scale,
+              scale
+            );
+          }
+        }
+      }
     }
 
-    function construirBloques() {
-      binaryGrid.innerHTML = "";
-      finalMessage.textContent = "";
+    // Personaje 8 bits (chico con ramo de flores) - 2 frames de caminata
+    const boyPalette = {
+      H: "#2c1e16", // cabello
+      S: "#f4c29f", // piel
+      E: "#111111", // ojos
+      B: "#3a86ff", // camisa
+      D: "#1d3557", // pantalón
+      K: "#111111", // zapatos
+      G: "#2ec4b6", // tallo/hojas ramo
+      R: "#ff4d6d", // flor roja/rosa
+      Y: "#ffd166", // flor amarilla
+      W: "#ffffff"  // detalle flor
+    };
+
+    const boyWalk1 = [
+      "....HHHH........",
+      "...HHHHHH.......",
+      "...HSSSSH.......",
+      "...HSESES.......",
+      "...HSSSSH..RYW..",
+      "....SSSS..WRYR..",
+      "...BBBBBB..GG...",
+      "..BBBBBBBBGG....",
+      "..BB.BBBB.G.....",
+      ".....BBBB.......",
+      "....DDDDDD......",
+      "....DD..DD......",
+      "...DD....DD.....",
+      "...KK....KK....."
+    ];
+
+    const boyWalk2 = [
+      "....HHHH........",
+      "...HHHHHH.......",
+      "...HSSSSH.......",
+      "...HSESES.......",
+      "...HSSSSH..RYW..",
+      "....SSSS..WRYR..",
+      "...BBBBBB..GG...",
+      "..BBBBBBBBGG....",
+      "..BB.BBBB.G.....",
+      ".....BBBB.......",
+      "....DDDDDD......",
+      ".....DDDD.......",
+      ".....DD.DD......",
+      ".....KK.KK......"
+    ];
+
+    // Chica rubia 8 bits
+    const girlPalette = {
+      L: "#f9d648", // cabello rubio
+      O: "#e0b122", // sombra cabello rubio
+      S: "#f7c9a8", // piel
+      E: "#1b1b1b", // ojos
+      C: "#ff7aa2", // mejillas
+      P: "#ff4d94", // vestido
+      D: "#d63376", // detalle vestido
+      K: "#3b2835"  // zapatos
+    };
+
+    const girlSprite = [
+      "...LLLLLL...",
+      "..LLLLLLLL..",
+      ".LLLOSSOOLL.",
+      ".LLSESESLLL.",
+      ".LLCSCSCSLL.",
+      ".LL.SSSS.LL.",
+      ".LO.PPPP.OL.",
+      ".O.PPPPPP.O.",
+      "...PPDDPP...",
+      "..PPPPPPPP..",
+      "..PPDDDDPP..",
+      "....S..S....",
+      "....S..S....",
+      "...KK..KK..."
+    ];
+
+    // Estrella 8 bits
+    const starPalette = {
+      Y: "#ffd166",
+      W: "#fff8d6",
+      O: "#f4a261"
+    };
+
+    const starSprite = [
+      "....Y....",
+      "....Y....",
+      "...YWY...",
+      "YYYWWWYYY",
+      ".YYWWWYY.",
+      "..YWWWY..",
+      "..YYOYY..",
+      ".YY...YY.",
+      "Y.......Y"
+    ];
+
+    // Corazón 8 bits
+    const heartPalette = {
+      R: "#ff4d94",
+      W: "#ffc2d9"
+    };
+
+    const heartSprite = [
+      ".RR.RR.",
+      "RWRRRWR",
+      "RRRRRRR",
+      ".RRRRR.",
+      "..RRR..",
+      "...R..."
+    ];
+
+    // Estrellas de fondo
+    const bgStars = Array.from({ length: 32 }, () => ({
+      x: Math.floor(Math.random() * 316),
+      y: Math.floor(Math.random() * 105),
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    let animId = null;
+    let typingTimer = null;
+    let state = {};
+
+    function iniciarEscena() {
+      cancelAnimationFrame(animId);
+      clearTimeout(typingTimer);
+
+      messageBox.classList.remove("visible");
+      signature.classList.remove("visible");
+      typedText.textContent = "";
       btnReplay.classList.add("hidden");
 
-      const palabras = MENSAJE.split(" ");
-      const cajas = [];
+      state = {
+        frame: 0,
+        boyX: 16,
+        boyY: 102,
+        starX: 184,
+        starY: 106,
+        girlX: 184,
+        girlY: 102,
+        phase: "walking", // walking -> burst -> revealed
+        burstTimer: 0,
+        particles: [],
+        messageStarted: false
+      };
 
-      palabras.forEach((palabra, idxPalabra) => {
-        const grupo = document.createElement("div");
-        grupo.className = "word-group";
-
-        for (const letra of palabra) {
-          const box = document.createElement("div");
-          box.className = "char-box";
-          box.innerHTML = `
-            <span class="bin">${aBinario(letra)}</span>
-            <span class="letter">${letra}</span>
-          `;
-          grupo.appendChild(box);
-          cajas.push({ box, char: letra });
-        }
-
-        binaryGrid.appendChild(grupo);
-
-        if (idxPalabra < palabras.length - 1) {
-          cajas.push({ box: null, char: " " });
-        }
-      });
-
-      return cajas;
+      loop();
     }
 
-    function iniciarDecodificacion() {
-      const elementos = construirBloques();
-      statusText.textContent = "Mensaje en binario detectado. Decodificando...";
+    function crearParticulas(cx, cy) {
+      const colors = ["#ffd166", "#ff4d94", "#ffffff", "#7ee787", "#58a6ff"];
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
+        const speed = 0.8 + Math.random() * 2.2;
+        state.particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.5,
+          life: 45 + Math.floor(Math.random() * 25),
+          color: colors[i % colors.length]
+        });
+      }
+    }
 
-      let indice = 0;
+    function iniciarEscrituraMensaje() {
+      if (state.messageStarted) return;
+      state.messageStarted = true;
+      messageBox.classList.add("visible");
 
-      // Pausa inicial para que se vea todo en binario antes de empezar
-      setTimeout(() => {
-        const intervalo = setInterval(() => {
-          if (indice >= elementos.length) {
-            clearInterval(intervalo);
-            statusText.textContent = "Decodificación completada ♥";
-            btnReplay.classList.remove("hidden");
-            return;
-          }
+      let i = 0;
+      function escribir() {
+        if (i < TEXTO_PRINCIPAL.length) {
+          typedText.textContent += TEXTO_PRINCIPAL[i];
+          i++;
+          typingTimer = setTimeout(escribir, 24);
+        } else {
+          signature.classList.add("visible");
+          btnReplay.classList.remove("hidden");
+        }
+      }
+      setTimeout(escribir, 500);
+    }
 
-          const actual = elementos[indice];
+    function drawBackground() {
+      // Cielo nocturno
+      ctx.fillStyle = "#0d1326";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          if (actual.box) {
-            actual.box.classList.add("active");
-            setTimeout(() => {
-              actual.box.classList.remove("active");
-              actual.box.classList.add("decoded");
-            }, 180);
-          }
+      // Estrellas titilando
+      bgStars.forEach((s) => {
+        const alpha = 0.4 + 0.6 * Math.abs(Math.sin(state.frame * 0.04 + s.phase));
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+        ctx.fillRect(s.x, s.y, 2, 2);
+      });
 
-          finalMessage.textContent += actual.char;
-          indice++;
-        }, 380);
-      }, 1200);
+      // Suelo pixelado
+      ctx.fillStyle = "#1b263b";
+      ctx.fillRect(0, 130, canvas.width, 30);
+      ctx.fillStyle = "#2b9348";
+      ctx.fillRect(0, 130, canvas.width, 4);
+
+      // Detalles de césped
+      ctx.fillStyle = "#55a630";
+      for (let x = 6; x < canvas.width; x += 22) {
+        ctx.fillRect(x, 128, 4, 2);
+      }
+    }
+
+    function loop() {
+      state.frame++;
+      drawBackground();
+
+      if (state.phase === "walking") {
+        // Chico caminando de izquierda a derecha
+        state.boyX += 0.9;
+        const walkSprite = Math.floor(state.frame / 10) % 2 === 0 ? boyWalk1 : boyWalk2;
+        drawSprite(walkSprite, boyPalette, state.boyX, state.boyY);
+
+        // Estrella flotando
+        const floatY = Math.sin(state.frame * 0.1) * 3;
+        drawSprite(starSprite, starPalette, state.starX, state.starY + floatY);
+
+        // Cuando toca la estrella
+        if (state.boyX + 26 >= state.starX) {
+          state.phase = "burst";
+          crearParticulas(state.starX + 8, state.starY + 8);
+        }
+      } else if (state.phase === "burst") {
+        state.burstTimer++;
+        drawSprite(boyWalk2, boyPalette, state.boyX, state.boyY);
+
+        // Destello breve antes de mostrar a la chica
+        if (state.burstTimer < 12) {
+          ctx.fillStyle = "rgba(255, 240, 180, 0.7)";
+          ctx.fillRect(state.girlX - 4, state.girlY - 4, 32, 34);
+        } else {
+          state.phase = "revealed";
+          iniciarEscrituraMensaje();
+        }
+      } else if (state.phase === "revealed") {
+        // Chico y chica rubia juntos
+        drawSprite(boyWalk2, boyPalette, state.boyX, state.boyY);
+        drawSprite(girlSprite, girlPalette, state.girlX, state.girlY);
+
+        // Corazón flotando entre ambos
+        const heartY = 82 + Math.sin(state.frame * 0.1) * 3;
+        drawSprite(heartSprite, heartPalette, state.boyX + 23, heartY);
+      }
+
+      // Actualizar y dibujar partículas
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(Math.floor(p.x), Math.floor(p.y), 2, 2);
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+
+      animId = requestAnimationFrame(loop);
     }
   </script>
 </body>
