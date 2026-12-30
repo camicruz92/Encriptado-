@@ -18,18 +18,18 @@
       justify-content: center;
       background: radial-gradient(circle at top, #1b1026 0%, #090b10 75%);
       color: #e6edf3;
-      font-family: "Courier New", Courier, monospace;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       padding: 20px;
       overflow-x: hidden;
     }
 
     .card {
       width: 100%;
-      max-width: 760px;
+      max-width: 680px;
       background: rgba(15, 20, 30, 0.9);
-      border: 2px solid rgba(255, 77, 148, 0.45);
-      border-radius: 16px;
-      padding: 32px 24px;
+      border: 1.5px solid rgba(255, 77, 148, 0.45);
+      border-radius: 18px;
+      padding: 40px 28px;
       text-align: center;
       box-shadow: 0 0 35px rgba(255, 77, 148, 0.18);
       backdrop-filter: blur(8px);
@@ -37,108 +37,83 @@
 
     .tag {
       display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 2px;
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
       color: #ffd166;
       border: 1px solid rgba(255, 209, 102, 0.4);
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
+      font-family: "Courier New", Courier, monospace;
     }
 
     h1 {
-      font-size: clamp(1.3rem, 4vw, 2rem);
-      letter-spacing: 2px;
-      margin-bottom: 28px;
+      font-size: clamp(1.2rem, 3.8vw, 1.7rem);
+      letter-spacing: 1.5px;
+      margin-bottom: 26px;
       color: #ffffff;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: bold;
-      letter-spacing: 2px;
-      padding: 12px 32px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-si {
-      background: #ff4d94;
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 0 18px rgba(255, 77, 148, 0.45);
-    }
-
-    .btn-si:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 0 26px rgba(255, 77, 148, 0.75);
-    }
-
-    .btn-no {
-      background: transparent;
-      color: #9ba3b4;
-      border: 1px solid #3c4456;
-    }
-
-    .btn-no:hover {
-      border-color: #ff4d94;
-      color: #ffffff;
-    }
-
-    .feedback {
-      margin-top: 20px;
-      min-height: 24px;
-      font-size: 0.92rem;
-      color: #ff85b3;
     }
 
     .hidden {
       display: none;
     }
 
-    /* Escena 8 bits */
-    .stage-wrapper {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto 22px auto;
-      border: 2px solid rgba(255, 209, 102, 0.4);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0d1326;
-      box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+    /* Barra de carga */
+    .loader-container {
+      max-width: 420px;
+      margin: 0 auto;
     }
 
-    canvas {
-      display: block;
+    .progress-track {
       width: 100%;
-      height: auto;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-    }
-
-    /* Caja del mensaje */
-    .message-box {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-      background: rgba(255, 255, 255, 0.04);
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 77, 148, 0.35);
-      border-radius: 12px;
-      padding: 22px 20px;
-      text-align: left;
-      line-height: 1.7;
-      font-size: clamp(0.92rem, 2.5vw, 1.04rem);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d94, #ffd166);
+      box-shadow: 0 0 14px rgba(255, 77, 148, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      color: #b8c2d1;
+    }
+
+    .progress-percent {
+      color: #ff6ba9;
+      font-weight: bold;
+    }
+
+    /* Caja del mensaje alineada */
+    .message-box {
+      max-width: 580px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 77, 148, 0.3);
+      border-radius: 14px;
+      padding: 30px 26px;
+      text-align: center;
+      line-height: 1.85;
+      font-size: clamp(0.98rem, 2.5vw, 1.08rem);
       color: #f3f6fa;
-      white-space: pre-wrap;
+      text-wrap: pretty;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .message-box.visible {
@@ -148,10 +123,10 @@
 
     .signature {
       display: block;
-      margin-top: 14px;
+      margin-top: 22px;
       text-align: center;
-      font-size: 1.35rem;
-      font-weight: bold;
+      font-size: 1.4rem;
+      font-weight: 700;
       color: #ff6ba9;
       text-shadow: 0 0 12px rgba(255, 77, 148, 0.7);
       opacity: 0;
@@ -162,318 +137,10 @@
       opacity: 1;
     }
 
-    .btn-replay {
-      margin-top: 22px;
-      background: transparent;
-      color: #ffd166;
-      border: 1px solid rgba(255, 209, 102, 0.5);
-      font-size: 0.85rem;
-      padding: 10px 22px;
-    }
-
-    .btn-replay:hover {
-      background: rgba(255, 209, 102, 0.12);
-    }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <!-- Pantalla inicial -->
-    <section id="prompt-screen">
-      <div class="tag">MENSAJE ESPECIAL</div>
-      <h1>¿DESEA ABRIR EL MENSAJE?</h1>
-      <div class="buttons">
-        <button class="btn-si" id="btn-si">SÍ</button>
-        <button class="btn-no" id="btn-no">NO</button>
-      </div>
-      <p class="feedback" id="feedback"></p>
-    </section>
-
-    <!-- Pantalla de escena 8 bits y mensaje -->
-    <section id="scene-screen" class="hidden">
-      <div class="tag">8-BIT STORY</div>
-
-      <div class="stage-wrapper">
-        <canvas id="pixelCanvas" width="320" height="160"></canvas>
-      </div>
-
-      <div class="message-box" id="message-box">
-        <span id="typed-text"></span>
-        <span class="signature" id="signature">Te adoro ♥</span>
-      </div>
-
-      <button class="btn-replay hidden" id="btn-replay">REPETIR</button>
-    </section>
-  </main>
-
-  <script>
-    const TEXTO_PRINCIPAL =
-      "puede que todo sea curioso o incluso extraño para ambos, una experiencia nueva que la cual se vive día a día, pueden haber dudas de todo esto eso lo sé y entiendo creo que fuí alguien que llegó inesperadamente, de mi parte pienso que para mi fortuna conocí una chica que inspira tantas cosas, algunas mas locas que otras, algunos suspiros, algunas miradas o acciones inesperadas, en este día quiero decir que eres un alma realmente valiosa, que la vida cada día me muestra ese valor inimaginable, quizás algo que simplemente no se puede calcular, dicho esto, es una alegría poder verte día a día, habrán muchas cosas mas en mi pero me puedo reservar o liberaré a futuro, eres una gran persona... Persona a quien cuidaría cada día, que obviamente quiero, que me encanta y lo demás ya lo sabes";
-
-    const promptScreen = document.getElementById("prompt-screen");
-    const sceneScreen = document.getElementById("scene-screen");
-    const btnSi = document.getElementById("btn-si");
-    const btnNo = document.getElementById("btn-no");
-    const feedback = document.getElementById("feedback");
-    const messageBox = document.getElementById("message-box");
-    const typedText = document.getElementById("typed-text");
-    const signature = document.getElementById("signature");
-    const btnReplay = document.getElementById("btn-replay");
-
-    const canvas = document.getElementById("pixelCanvas");
-    const ctx = canvas.getContext("2d");
-
-    const respuestasNo = [
-      "¿Segura? Es un mensaje importante...",
-      "Acceso denegado a decir que no. Intenta con el otro botón.",
-      "El sistema insiste: presiona SÍ."
-    ];
-    let intentosNo = 0;
-
-    btnNo.addEventListener("click", () => {
-      feedback.textContent = respuestasNo[intentosNo % respuestasNo.length];
-      intentosNo++;
-    });
-
-    btnSi.addEventListener("click", () => {
-      promptScreen.classList.add("hidden");
-      sceneScreen.classList.remove("hidden");
-      iniciarEscena();
-    });
-
-    btnReplay.addEventListener("click", () => {
-      iniciarEscena();
-    });
-
-    // --- UTILIDADES PIXEL ART ---
-    const P = 2;
-
-    function drawSprite(grid, palette, offsetX, offsetY, scale = P) {
-      for (let y = 0; y < grid.length; y++) {
-        for (let x = 0; x < grid[y].length; x++) {
-          const code = grid[y][x];
-          if (code !== "." && palette[code]) {
-            ctx.fillStyle = palette[code];
-            ctx.fillRect(
-              Math.floor(offsetX + x * scale),
-              Math.floor(offsetY + y * scale),
-              scale,
-              scale
-            );
-          }
-        }
-      }
-    }
-
-    // Chico 8 bits con ramo de rosas rojas
-    const boyPalette = {
-      H: "#2c1e16", // cabello
-      S: "#f4c29f", // piel
-      E: "#111111", // ojos
-      B: "#3a86ff", // camisa
-      D: "#1d3557", // pantalón
-      K: "#111111", // zapatos
-      G: "#2ec4b6", // tallos/hojas
-      R: "#e63946", // rosas rojas
-      L: "#ff758f"  // brillo rosas
-    };
-
-    const boyWalk1 = [
-      "....HHHH........",
-      "...HHHHHH.......",
-      "...HSSSSH.......",
-      "...HSESES.......",
-      "...HSSSSH..RLR..",
-      "....SSSS..RRLR..",
-      "...BBBBBB..GG...",
-      "..BBBBBBBBGG....",
-      "..BB.BBBB.G.....",
-      ".....BBBB.......",
-      "....DDDDDD......",
-      "....DD..DD......",
-      "...DD....DD.....",
-      "...KK....KK....."
-    ];
-
-    const boyWalk2 = [
-      "....HHHH........",
-      "...HHHHHH.......",
-      "...HSSSSH.......",
-      "...HSESES.......",
-      "...HSSSSH..RLR..",
-      "....SSSS..RRLR..",
-      "...BBBBBB..GG...",
-      "..BBBBBBBBGG....",
-      "..BB.BBBB.G.....",
-      ".....BBBB.......",
-      "....DDDDDD......",
-      ".....DDDD.......",
-      ".....DD.DD......",
-      ".....KK.KK......"
-    ];
-
-    // Estrella 8 bits al final del camino
-    const starPalette = {
-      Y: "#ffd166",
-      W: "#fff8d6",
-      O: "#f4a261"
-    };
-
-    const starSprite = [
-      "....Y....",
-      "....Y....",
-      "...YWY...",
-      "YYYWWWYYY",
-      ".YYWWWYY.",
-      "..YWWWY..",
-      "..YYOYY..",
-      ".YY...YY.",
-      "Y.......Y"
-    ];
-
-    // Estrellas de fondo
-    const bgStars = Array.from({ length: 34 }, () => ({
-      x: Math.floor(Math.random() * 316),
-      y: Math.floor(Math.random() * 105),
-      phase: Math.random() * Math.PI * 2
-    }));
-
-    let animId = null;
-    let typingTimer = null;
-    let state = {};
-
-    function iniciarEscena() {
-      cancelAnimationFrame(animId);
-      clearTimeout(typingTimer);
-
-      messageBox.classList.remove("visible");
-      signature.classList.remove("visible");
-      typedText.textContent = "";
-      btnReplay.classList.add("hidden");
-
-      state = {
-        frame: 0,
-        boyX: 14,
-        boyY: 102,
-        starX: 256,
-        starY: 104,
-        phase: "walking", // walking -> exploded
-        flashAlpha: 0,
-        particles: [],
-        messageStarted: false
-      };
-
-      loop();
-    }
-
-    function explotarEstrella(cx, cy) {
-      const colors = ["#ffd166", "#fff8d6", "#ff4d94", "#f4a261", "#ffffff"];
-      for (let i = 0; i < 42; i++) {
-        const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.25;
-        const speed = 0.7 + Math.random() * 2.8;
-        state.particles.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.6,
-          life: 45 + Math.floor(Math.random() * 35),
-          size: Math.random() > 0.5 ? 3 : 2,
-          color: colors[i % colors.length]
-        });
-      }
-      state.flashAlpha = 0.85;
-    }
-
-    function iniciarEscrituraMensaje() {
-      if (state.messageStarted) return;
-      state.messageStarted = true;
-      messageBox.classList.add("visible");
-
-      let i = 0;
-      function escribir() {
-        if (i < TEXTO_PRINCIPAL.length) {
-          typedText.textContent += TEXTO_PRINCIPAL[i];
-          i++;
-          typingTimer = setTimeout(escribir, 24);
-        } else {
-          signature.classList.add("visible");
-          btnReplay.classList.remove("hidden");
-        }
-      }
-      setTimeout(escribir, 350);
-    }
-
-    function drawBackground() {
-      // Cielo nocturno
-      ctx.fillStyle = "#0d1326";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Estrellas titilando
-      bgStars.forEach((s) => {
-        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(state.frame * 0.04 + s.phase));
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
-        ctx.fillRect(s.x, s.y, 2, 2);
-      });
-
-      // Camino / suelo pixelado
-      ctx.fillStyle = "#1b263b";
-      ctx.fillRect(0, 130, canvas.width, 30);
-      ctx.fillStyle = "#2b9348";
-      ctx.fillRect(0, 130, canvas.width, 4);
-
-      // Detalles de césped
-      ctx.fillStyle = "#55a630";
-      for (let x = 6; x < canvas.width; x += 22) {
-        ctx.fillRect(x, 128, 4, 2);
-      }
-    }
-
-    function loop() {
-      state.frame++;
-      drawBackground();
-
-      if (state.phase === "walking") {
-        // Chico caminando hacia el final del camino
-        state.boyX += 1.05;
-        const walkSprite = Math.floor(state.frame / 10) % 2 === 0 ? boyWalk1 : boyWalk2;
-        drawSprite(walkSprite, boyPalette, state.boyX, state.boyY);
-
-        // Estrella flotando al final del camino
-        const floatY = Math.sin(state.frame * 0.12) * 3;
-        drawSprite(starSprite, starPalette, state.starX, state.starY + floatY);
-
-        // Al tocar la estrella, estalla y arranca el mensaje
-        if (state.boyX + 26 >= state.starX) {
-          state.phase = "exploded";
-          explotarEstrella(state.starX + 9, state.starY + 9);
-          iniciarEscrituraMensaje();
-        }
-      } else if (state.phase === "exploded") {
-        // Chico se detiene con sus rosas mirando el destello
-        drawSprite(boyWalk2, boyPalette, state.boyX, state.boyY);
-      }
-
-      // Destello suave de la explosión
-      if (state.flashAlpha > 0) {
-        ctx.fillStyle = `rgba(255, 240, 180, ${state.flashAlpha.toFixed(2)})`;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        state.flashAlpha = Math.max(0, state.flashAlpha - 0.06);
-      }
-
-      // Partículas de la estrella
-      for (let i = state.particles.length - 1; i >= 0; i--) {
-        const p = state.particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.03; // ligera gravedad
-        p.life--;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
-        if (p.life <= 0) state.particles.splice(i, 1);
-      }
-
-      animId = requestAnimationFrame(loop);
-    }
-  </script>
-</body>
-</html>
+    button {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease
