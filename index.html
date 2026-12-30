@@ -246,7 +246,7 @@
     });
 
     // --- UTILIDADES PIXEL ART ---
-    const P = 2; // Tamaño de cada "pixel" 8-bit
+    const P = 2;
 
     function drawSprite(grid, palette, offsetX, offsetY, scale = P) {
       for (let y = 0; y < grid.length; y++) {
@@ -265,7 +265,7 @@
       }
     }
 
-    // Personaje 8 bits (chico con ramo de flores) - 2 frames de caminata
+    // Chico 8 bits con ramo de rosas rojas
     const boyPalette = {
       H: "#2c1e16", // cabello
       S: "#f4c29f", // piel
@@ -273,10 +273,9 @@
       B: "#3a86ff", // camisa
       D: "#1d3557", // pantalón
       K: "#111111", // zapatos
-      G: "#2ec4b6", // tallo/hojas ramo
-      R: "#ff4d6d", // flor roja/rosa
-      Y: "#ffd166", // flor amarilla
-      W: "#ffffff"  // detalle flor
+      G: "#2ec4b6", // tallos/hojas
+      R: "#e63946", // rosas rojas
+      L: "#ff758f"  // brillo rosas
     };
 
     const boyWalk1 = [
@@ -284,8 +283,8 @@
       "...HHHHHH.......",
       "...HSSSSH.......",
       "...HSESES.......",
-      "...HSSSSH..RYW..",
-      "....SSSS..WRYR..",
+      "...HSSSSH..RLR..",
+      "....SSSS..RRLR..",
       "...BBBBBB..GG...",
       "..BBBBBBBBGG....",
       "..BB.BBBB.G.....",
@@ -301,8 +300,8 @@
       "...HHHHHH.......",
       "...HSSSSH.......",
       "...HSESES.......",
-      "...HSSSSH..RYW..",
-      "....SSSS..WRYR..",
+      "...HSSSSH..RLR..",
+      "....SSSS..RRLR..",
       "...BBBBBB..GG...",
       "..BBBBBBBBGG....",
       "..BB.BBBB.G.....",
@@ -313,36 +312,7 @@
       ".....KK.KK......"
     ];
 
-    // Chica rubia 8 bits
-    const girlPalette = {
-      L: "#f9d648", // cabello rubio
-      O: "#e0b122", // sombra cabello rubio
-      S: "#f7c9a8", // piel
-      E: "#1b1b1b", // ojos
-      C: "#ff7aa2", // mejillas
-      P: "#ff4d94", // vestido
-      D: "#d63376", // detalle vestido
-      K: "#3b2835"  // zapatos
-    };
-
-    const girlSprite = [
-      "...LLLLLL...",
-      "..LLLLLLLL..",
-      ".LLLOSSOOLL.",
-      ".LLSESESLLL.",
-      ".LLCSCSCSLL.",
-      ".LL.SSSS.LL.",
-      ".LO.PPPP.OL.",
-      ".O.PPPPPP.O.",
-      "...PPDDPP...",
-      "..PPPPPPPP..",
-      "..PPDDDDPP..",
-      "....S..S....",
-      "....S..S....",
-      "...KK..KK..."
-    ];
-
-    // Estrella 8 bits
+    // Estrella 8 bits al final del camino
     const starPalette = {
       Y: "#ffd166",
       W: "#fff8d6",
@@ -361,23 +331,8 @@
       "Y.......Y"
     ];
 
-    // Corazón 8 bits
-    const heartPalette = {
-      R: "#ff4d94",
-      W: "#ffc2d9"
-    };
-
-    const heartSprite = [
-      ".RR.RR.",
-      "RWRRRWR",
-      "RRRRRRR",
-      ".RRRRR.",
-      "..RRR..",
-      "...R..."
-    ];
-
     // Estrellas de fondo
-    const bgStars = Array.from({ length: 32 }, () => ({
+    const bgStars = Array.from({ length: 34 }, () => ({
       x: Math.floor(Math.random() * 316),
       y: Math.floor(Math.random() * 105),
       phase: Math.random() * Math.PI * 2
@@ -398,14 +353,12 @@
 
       state = {
         frame: 0,
-        boyX: 16,
+        boyX: 14,
         boyY: 102,
-        starX: 184,
-        starY: 106,
-        girlX: 184,
-        girlY: 102,
-        phase: "walking", // walking -> burst -> revealed
-        burstTimer: 0,
+        starX: 256,
+        starY: 104,
+        phase: "walking", // walking -> exploded
+        flashAlpha: 0,
         particles: [],
         messageStarted: false
       };
@@ -413,20 +366,22 @@
       loop();
     }
 
-    function crearParticulas(cx, cy) {
-      const colors = ["#ffd166", "#ff4d94", "#ffffff", "#7ee787", "#58a6ff"];
-      for (let i = 0; i < 28; i++) {
-        const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
-        const speed = 0.8 + Math.random() * 2.2;
+    function explotarEstrella(cx, cy) {
+      const colors = ["#ffd166", "#fff8d6", "#ff4d94", "#f4a261", "#ffffff"];
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.25;
+        const speed = 0.7 + Math.random() * 2.8;
         state.particles.push({
           x: cx,
           y: cy,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.5,
-          life: 45 + Math.floor(Math.random() * 25),
+          vy: Math.sin(angle) * speed - 0.6,
+          life: 45 + Math.floor(Math.random() * 35),
+          size: Math.random() > 0.5 ? 3 : 2,
           color: colors[i % colors.length]
         });
       }
+      state.flashAlpha = 0.85;
     }
 
     function iniciarEscrituraMensaje() {
@@ -445,7 +400,7 @@
           btnReplay.classList.remove("hidden");
         }
       }
-      setTimeout(escribir, 500);
+      setTimeout(escribir, 350);
     }
 
     function drawBackground() {
@@ -455,12 +410,12 @@
 
       // Estrellas titilando
       bgStars.forEach((s) => {
-        const alpha = 0.4 + 0.6 * Math.abs(Math.sin(state.frame * 0.04 + s.phase));
+        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(state.frame * 0.04 + s.phase));
         ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
         ctx.fillRect(s.x, s.y, 2, 2);
       });
 
-      // Suelo pixelado
+      // Camino / suelo pixelado
       ctx.fillStyle = "#1b263b";
       ctx.fillRect(0, 130, canvas.width, 30);
       ctx.fillStyle = "#2b9348";
@@ -478,50 +433,42 @@
       drawBackground();
 
       if (state.phase === "walking") {
-        // Chico caminando de izquierda a derecha
-        state.boyX += 0.9;
+        // Chico caminando hacia el final del camino
+        state.boyX += 1.05;
         const walkSprite = Math.floor(state.frame / 10) % 2 === 0 ? boyWalk1 : boyWalk2;
         drawSprite(walkSprite, boyPalette, state.boyX, state.boyY);
 
-        // Estrella flotando
-        const floatY = Math.sin(state.frame * 0.1) * 3;
+        // Estrella flotando al final del camino
+        const floatY = Math.sin(state.frame * 0.12) * 3;
         drawSprite(starSprite, starPalette, state.starX, state.starY + floatY);
 
-        // Cuando toca la estrella
+        // Al tocar la estrella, estalla y arranca el mensaje
         if (state.boyX + 26 >= state.starX) {
-          state.phase = "burst";
-          crearParticulas(state.starX + 8, state.starY + 8);
-        }
-      } else if (state.phase === "burst") {
-        state.burstTimer++;
-        drawSprite(boyWalk2, boyPalette, state.boyX, state.boyY);
-
-        // Destello breve antes de mostrar a la chica
-        if (state.burstTimer < 12) {
-          ctx.fillStyle = "rgba(255, 240, 180, 0.7)";
-          ctx.fillRect(state.girlX - 4, state.girlY - 4, 32, 34);
-        } else {
-          state.phase = "revealed";
+          state.phase = "exploded";
+          explotarEstrella(state.starX + 9, state.starY + 9);
           iniciarEscrituraMensaje();
         }
-      } else if (state.phase === "revealed") {
-        // Chico y chica rubia juntos
+      } else if (state.phase === "exploded") {
+        // Chico se detiene con sus rosas mirando el destello
         drawSprite(boyWalk2, boyPalette, state.boyX, state.boyY);
-        drawSprite(girlSprite, girlPalette, state.girlX, state.girlY);
-
-        // Corazón flotando entre ambos
-        const heartY = 82 + Math.sin(state.frame * 0.1) * 3;
-        drawSprite(heartSprite, heartPalette, state.boyX + 23, heartY);
       }
 
-      // Actualizar y dibujar partículas
+      // Destello suave de la explosión
+      if (state.flashAlpha > 0) {
+        ctx.fillStyle = `rgba(255, 240, 180, ${state.flashAlpha.toFixed(2)})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        state.flashAlpha = Math.max(0, state.flashAlpha - 0.06);
+      }
+
+      // Partículas de la estrella
       for (let i = state.particles.length - 1; i >= 0; i--) {
         const p = state.particles[i];
         p.x += p.vx;
         p.y += p.vy;
+        p.vy += 0.03; // ligera gravedad
         p.life--;
         ctx.fillStyle = p.color;
-        ctx.fillRect(Math.floor(p.x), Math.floor(p.y), 2, 2);
+        ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
         if (p.life <= 0) state.particles.splice(i, 1);
       }
 
