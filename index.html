@@ -143,4 +143,148 @@
       letter-spacing: 2px;
       border-radius: 10px;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-replay {
+      margin-top: 24px;
+      background: transparent;
+      color: #ffd166;
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      font-size: 0.85rem;
+      padding: 10px 24px;
+    }
+
+    .btn-replay:hover {
+      background: rgba(255, 209, 102, 0.12);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 18px;
+      }
+
+      .message-box {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Pantalla de carga inicial -->
+    <section id="loading-screen">
+      <div class="tag">MENSAJE ESPECIAL</div>
+      <h1>ABRIENDO MENSAJE...</h1>
+      <div class="loader-container">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-info">
+          <span id="loading-status">Preparando...</span>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla del mensaje -->
+    <section id="message-screen" class="hidden">
+      <div class="tag">PARA TI</div>
+
+      <div class="message-box" id="message-box">
+        <p id="typed-text"></p>
+        <span class="signature" id="signature">Te adoro ♥</span>
+      </div>
+
+      <button class="btn-replay hidden" id="btn-replay">REPETIR</button>
+    </section>
+  </main>
+
+  <script>
+    const TEXTO_PRINCIPAL =
+      "puede que todo sea curioso o incluso extraño para ambos, una experiencia nueva que la cual se vive día a día, pueden haber dudas de todo esto eso lo sé y entiendo creo que fuí alguien que llegó inesperadamente, de mi parte pienso que para mi fortuna conocí una chica que inspira tantas cosas, algunas mas locas que otras, algunos suspiros, algunas miradas o acciones inesperadas, en este día quiero decir que eres un alma realmente valiosa, que la vida cada día me muestra ese valor inimaginable, quizás algo que simplemente no se puede calcular, dicho esto, es una alegría poder verte día a día, habrán muchas cosas mas en mi pero me puedo reservar o liberaré a futuro, eres una gran persona... Persona a quien cuidaría cada día, que obviamente quiero, que me encanta y lo demás ya lo sabes";
+
+    const loadingScreen = document.getElementById("loading-screen");
+    const messageScreen = document.getElementById("message-screen");
+    const progressFill = document.getElementById("progress-fill");
+    const progressPercent = document.getElementById("progress-percent");
+    const loadingStatus = document.getElementById("loading-status");
+    const messageBox = document.getElementById("message-box");
+    const typedText = document.getElementById("typed-text");
+    const signature = document.getElementById("signature");
+    const btnReplay = document.getElementById("btn-replay");
+
+    let typingTimer = null;
+    let loadingInterval = null;
+
+    function iniciarCarga() {
+      clearInterval(loadingInterval);
+      clearTimeout(typingTimer);
+
+      messageScreen.classList.add("hidden");
+      loadingScreen.classList.remove("hidden");
+
+      let progreso = 0;
+      progressFill.style.width = "0%";
+      progressPercent.textContent = "0%";
+      loadingStatus.textContent = "Preparando...";
+
+      loadingInterval = setInterval(() => {
+        progreso += 2;
+
+        if (progreso >= 35 && progreso < 75) {
+          loadingStatus.textContent = "Cargando palabras...";
+        } else if (progreso >= 75 && progreso < 100) {
+          loadingStatus.textContent = "Casi listo...";
+        } else if (progreso >= 100) {
+          progreso = 100;
+          loadingStatus.textContent = "¡Listo!";
+          clearInterval(loadingInterval);
+
+          setTimeout(() => {
+            loadingScreen.classList.add("hidden");
+            messageScreen.classList.remove("hidden");
+            iniciarEscrituraMensaje();
+          }, 450);
+        }
+
+        progressFill.style.width = `${progreso}%`;
+        progressPercent.textContent = `${progreso}%`;
+      }, 55);
+    }
+
+    function iniciarEscrituraMensaje() {
+      clearTimeout(typingTimer);
+      typedText.textContent = "";
+      signature.classList.remove("visible");
+      btnReplay.classList.add("hidden");
+      messageBox.classList.remove("visible");
+
+      requestAnimationFrame(() => {
+        messageBox.classList.add("visible");
+      });
+
+      let i = 0;
+      function escribir() {
+        if (i < TEXTO_PRINCIPAL.length) {
+          typedText.textContent += TEXTO_PRINCIPAL[i];
+          i++;
+          typingTimer = setTimeout(escribir, 24);
+        } else {
+          signature.classList.add("visible");
+          btnReplay.classList.remove("hidden");
+        }
+      }
+
+      typingTimer = setTimeout(escribir, 300);
+    }
+
+    btnReplay.addEventListener("click", () => {
+      iniciarCarga();
+    });
+
+    // Arranca automáticamente al abrir la página
+    iniciarCarga();
+  </script>
+</body>
+</html>
